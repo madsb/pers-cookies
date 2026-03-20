@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Per's Fantastiske Chocolate Chip Cookies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: #f5ede0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(210,170,120,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(180,130,90,0.1) 0%, transparent 50%);
+      min-height: 100vh;
+      font-family: 'Lato', sans-serif;
+      color: #3a2a1a;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .page {
+      max-width: 700px;
+      margin: 0 auto;
+      background: #fffaf4;
+      border-radius: 4px;
+      box-shadow:
+        0 2px 4px rgba(0,0,0,0.06),
+        0 8px 32px rgba(100,60,20,0.10),
+        inset 0 0 0 1px rgba(180,140,90,0.18);
+      padding: 3rem 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative corner flourishes */
+    .page::before, .page::after {
+      content: '✦';
+      position: absolute;
+      font-size: 1.4rem;
+      color: rgba(180,130,70,0.3);
+    }
+    .page::before { top: 1.2rem; left: 1.4rem; }
+    .page::after  { bottom: 1.2rem; right: 1.4rem; }
+
+    /* Top decoration */
+    .top-deco {
+      text-align: center;
+      margin-bottom: 1.2rem;
+      color: #c8953a;
+      font-size: 1.5rem;
+      letter-spacing: 0.4em;
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 1rem 0;
+      color: #c8953a;
+    }
+    .divider::before, .divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, #c8953a, transparent);
+    }
+    .divider span { font-size: 1rem; }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      line-height: 1.2;
+      text-align: center;
+      color: #2a1a08;
+      margin-bottom: 0.3rem;
+    }
+    h1 span.highlight {
+      color: #b8722a;
+      font-style: italic;
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.88rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8a6a3a;
+      margin-bottom: 0.5rem;
+    }
+
+    .yield-badge {
+      display: inline-block;
+      background: #b8722a;
+      color: #fff8ee;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 0.95rem;
+      padding: 0.25rem 1.1rem;
+      border-radius: 20px;
+      margin: 0.6rem auto 0;
+    }
+    .yield-wrap { text-align: center; margin-bottom: 2rem; }
+
+    /* Section headings */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: #2a1a08;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title .icon { font-size: 1.1rem; }
+
+    /* Ingredients */
+    .ingredients {
+      background: rgba(200,149,58,0.06);
+      border: 1px solid rgba(200,149,58,0.2);
+      border-radius: 8px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .ingredient-row {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 0.3rem 1rem;
+      align-items: baseline;
+      padding: 0.35rem 0;
+      border-bottom: 1px dotted rgba(180,130,70,0.2);
+    }
+    .ingredient-row:last-child { border-bottom: none; }
+
+    .ing-amount {
+      font-weight: 700;
+      color: #b8722a;
+      font-size: 0.92rem;
+      white-space: nowrap;
+    }
+    .ing-name {
+      font-size: 0.95rem;
+      color: #3a2a1a;
+    }
+    .ing-note {
+      grid-column: 2;
+      font-size: 0.78rem;
+      color: #8a6a3a;
+      font-style: italic;
+      margin-top: -0.1rem;
+    }
+    .optional-section {
+      margin-top: 0.8rem;
+      padding-top: 0.6rem;
+      border-top: 1px solid rgba(180,130,70,0.25);
+    }
+    .optional-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #a08050;
+      margin-bottom: 0.4rem;
+    }
+
+    /* Instructions */
+    .instructions {
+      margin-bottom: 2rem;
+    }
+
+    .step {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: #b8722a;
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-top: 0.1rem;
+    }
+    .step-text {
+      font-size: 0.97rem;
+      line-height: 1.65;
+      color: #3a2a1a;
+    }
+    .step-text strong {
+      color: #2a1a08;
+    }
+
+    /* Tip box */
+    .tip-box {
+      background: linear-gradient(135deg, rgba(200,149,58,0.10), rgba(200,149,58,0.05));
+      border-left: 3px solid #c8953a;
+      border-radius: 0 8px 8px 0;
+      padding: 1rem 1.2rem;
+      margin-bottom: 2rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: #4a3a1a;
+    }
+    .tip-box .tip-label {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      color: #b8722a;
+      display: block;
+      margin-bottom: 0.2rem;
+      font-size: 0.95rem;
+    }
+
+    /* QR section */
+    .qr-section {
+      text-align: center;
+      padding-top: 1.5rem;
+    }
+    .qr-section p {
+      font-size: 0.8rem;
+      color: #8a6a3a;
+      margin-top: 0.7rem;
+      letter-spacing: 0.04em;
+    }
+    #qrcode {
+      display: inline-block;
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 2px 12px rgba(100,60,20,0.12);
+    }
+    #qrcode canvas, #qrcode img { display: block; }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #b8722a;
+    }
+
+    @media (max-width: 520px) {
+      .page { padding: 2rem 1.4rem; }
+      h1 { font-size: 1.6rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="top-deco">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+    <h1>Per's <span class="highlight">Fantastiske</span><br>Chocolate Chip Cookies</h1>
+    <p class="subtitle">En opskrift der aldrig fejler</p>
+    <div class="yield-wrap">
+      <span class="yield-badge">Ca. 25 stk.</span>
+    </div>
+
+    <div class="divider"><span>✦</span></div>
+
+    <!-- INGREDIENTS -->
+    <div class="ingredients">
+      <div class="section-title"><span class="icon">🧈</span> Det skal du bruge</div>
+
+      <div class="ingredient-row">
+        <span class="ing-amount">75 gr.</span>
+        <span class="ing-name">Blødt smør (ikke smeltet)</span>
+        <span class="ing-note">+ 25 gr. solsikke olie</span>
+      </div>
+      <div class="ingredient-row">
+        <span class="ing-amount">100 gr.</span>
+        <span class="ing-name">Sukker</span>
+      </div>
+      <div class="ingredient-row">
+        <span class="ing-amount">50 gr.</span>
+        <span class="ing-name">Brun farin</span>
+      </div>
+      <div class="ingredient-row">
+        <span class="ing-amount">1 tsk.</span>
+        <span class="ing-name">Vanillesukker</span>
+      </div>
+      <div class="ingredient-row">
+        <span class="ing-amount">1 stk.</span>
+        <span class="ing-name">Æg</span>
+      </div>
+      <div class="ingredient-row">
+        <span class="ing-amount">150 gr.</span>
+        <span class="ing-name">Hvedemel</span>
+      </div>
+      <div class="ingredient-row">
+        <span class="ing-amount">1 lille tsk.</span>
+        <span class="ing-name">Bagepulver</span>
+      </div>
+      <div class="ingredient-row">
+        <span class="ing-amount">1 knsp.</span>
+        <span class="ing-name">Salt</span>
+      </div>
+      <div class="ingredient-row">
+        <span class="ing-amount">100 gr.</span>
+        <span class="ing-name">Hakket chokolade</span>
+      </div>
+
+      <div class="optional-section">
+        <div class="optional-label">Valgfrit</div>
+        <div class="ingredient-row">
+          <span class="ing-amount">50 gr.</span>
+          <span class="ing-name">Hakkede nødder</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- INSTRUCTIONS -->
+    <div class="instructions">
+      <div class="section-title"><span class="icon">👩‍🍳</span> Sådan gør du</div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          Rør <strong>smør, olie, sukker, farin, vanillesukker og æg</strong> godt sammen til en jævn masse.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          Rør <strong>mel, salt og bagepulver</strong> i dejen.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          Rør <strong>hakket chokolade</strong> (og evt. nødder) i.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-text">
+          Sæt <strong>12 stk. dej på bagepladen</strong> med bagepapir — brug en teske med top.
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-text">
+          Bag <strong>6–7 minutter ved 200°C</strong> (varmluftovn).
+        </div>
+      </div>
+    </div>
+
+    <!-- TIP -->
+    <div class="tip-box">
+      <span class="tip-label">💡 Tips</span>
+      Kagerne er meget bløde, når de tages ud af ovnen — det er meningen! Læg dem til afkøling på en ovnrist, så de bliver hårde og knasende.
+    </div>
+
+    <div class="divider"><span>✦</span></div>
+
+    <!-- QR CODE -->
+    <div class="qr-section">
+      <div id="qrcode"></div>
+      <p>Scan for at åbne opskriften på din telefon</p>
+    </div>
+
+    <div class="footer">Velbekomme&hellip;</div>
+
+  </div>
+
+  <script>
+    new QRCode(document.getElementById("qrcode"), {
+      text: "https://madsb.github.io/pers-cookies/",
+      width: 160,
+      height: 160,
+      colorDark: "#3a2a1a",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  </script>
+</body>
+</html>
