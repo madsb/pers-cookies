@@ -105,6 +105,52 @@
     }
     .yield-wrap { text-align: center; margin-bottom: 2rem; }
 
+    .multiplier-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .multiplier-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8a6a3a;
+    }
+    .multiplier-button {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(184,114,42,0.35);
+      border-radius: 50%;
+      background: #fff;
+      color: #b8722a;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .multiplier-button:hover {
+      background: rgba(184,114,42,0.08);
+      transform: translateY(-1px);
+    }
+    .multiplier-button:active { transform: translateY(0); }
+    .multiplier-input {
+      width: 72px;
+      border: 1px solid rgba(184,114,42,0.3);
+      border-radius: 999px;
+      padding: 0.45rem 0.8rem;
+      text-align: center;
+      font: inherit;
+      font-weight: 700;
+      color: #2a1a08;
+      background: #fffdf9;
+    }
+    .multiplier-suffix {
+      font-size: 0.86rem;
+      color: #8a6a3a;
+    }
+
     /* Section headings */
     .section-title {
       font-family: 'Playfair Display', serif;
@@ -264,7 +310,23 @@
     <h1>Per's <span class="highlight">Fantastiske</span><br>Chocolate Chip Cookies</h1>
     <p class="subtitle">En opskrift der aldrig fejler</p>
     <div class="yield-wrap">
-      <span class="yield-badge">Ca. 25 stk.</span>
+      <span class="yield-badge">Ca. <span id="yield-count">25</span> stk.</span>
+      <div class="multiplier-controls">
+        <span class="multiplier-label">Multiplier</span>
+        <button type="button" class="multiplier-button" id="decrease-multiplier" aria-label="Sænk multiplier">−</button>
+        <input
+          id="multiplier-input"
+          class="multiplier-input"
+          type="number"
+          min="0.5"
+          step="0.5"
+          value="1"
+          inputmode="decimal"
+          aria-label="Recipe multiplier"
+        />
+        <button type="button" class="multiplier-button" id="increase-multiplier" aria-label="Hæv multiplier">+</button>
+        <span class="multiplier-suffix">x opskrift</span>
+      </div>
     </div>
 
     <div class="divider"><span>✦</span></div>
@@ -274,47 +336,47 @@
       <div class="section-title"><span class="icon">🧈</span> Det skal du bruge</div>
 
       <div class="ingredient-row">
-        <span class="ing-amount">75 gr.</span>
+        <span class="ing-amount" data-base-amount="75" data-unit="gr.">75 gr.</span>
         <span class="ing-name">Blødt smør (ikke smeltet)</span>
-        <span class="ing-note">+ 25 gr. solsikke olie</span>
+        <span class="ing-note">+ <span data-base-amount="25" data-unit="gr.">25 gr.</span> solsikke olie</span>
       </div>
       <div class="ingredient-row">
-        <span class="ing-amount">100 gr.</span>
+        <span class="ing-amount" data-base-amount="100" data-unit="gr.">100 gr.</span>
         <span class="ing-name">Sukker</span>
       </div>
       <div class="ingredient-row">
-        <span class="ing-amount">50 gr.</span>
+        <span class="ing-amount" data-base-amount="50" data-unit="gr.">50 gr.</span>
         <span class="ing-name">Brun farin</span>
       </div>
       <div class="ingredient-row">
-        <span class="ing-amount">1 tsk.</span>
+        <span class="ing-amount" data-base-amount="1" data-unit="tsk.">1 tsk.</span>
         <span class="ing-name">Vanillesukker</span>
       </div>
       <div class="ingredient-row">
-        <span class="ing-amount">1 stk.</span>
+        <span class="ing-amount" data-base-amount="1" data-unit="stk.">1 stk.</span>
         <span class="ing-name">Æg</span>
       </div>
       <div class="ingredient-row">
-        <span class="ing-amount">150 gr.</span>
+        <span class="ing-amount" data-base-amount="150" data-unit="gr.">150 gr.</span>
         <span class="ing-name">Hvedemel</span>
       </div>
       <div class="ingredient-row">
-        <span class="ing-amount">1 lille tsk.</span>
+        <span class="ing-amount" data-base-amount="1" data-unit="lille tsk.">1 lille tsk.</span>
         <span class="ing-name">Bagepulver</span>
       </div>
       <div class="ingredient-row">
-        <span class="ing-amount">1 knsp.</span>
+        <span class="ing-amount" data-base-amount="1" data-unit="knsp.">1 knsp.</span>
         <span class="ing-name">Salt</span>
       </div>
       <div class="ingredient-row">
-        <span class="ing-amount">100 gr.</span>
+        <span class="ing-amount" data-base-amount="100" data-unit="gr.">100 gr.</span>
         <span class="ing-name">Hakket chokolade</span>
       </div>
 
       <div class="optional-section">
         <div class="optional-label">Valgfrit</div>
         <div class="ingredient-row">
-          <span class="ing-amount">50 gr.</span>
+          <span class="ing-amount" data-base-amount="50" data-unit="gr.">50 gr.</span>
           <span class="ing-name">Hakkede nødder</span>
         </div>
       </div>
@@ -345,7 +407,7 @@
       <div class="step">
         <div class="step-num">4</div>
         <div class="step-text">
-          Sæt <strong>12 stk. dej på bagepladen</strong> med bagepapir — brug en teske med top.
+          Sæt <strong><span id="tray-count">12</span> stk. dej på bagepladen</strong> med bagepapir — brug en teske med top.
         </div>
       </div>
       <div class="step">
@@ -383,6 +445,49 @@
       colorLight: "#ffffff",
       correctLevel: QRCode.CorrectLevel.M
     });
+
+    const multiplierInput = document.getElementById("multiplier-input");
+    const decreaseMultiplierButton = document.getElementById("decrease-multiplier");
+    const increaseMultiplierButton = document.getElementById("increase-multiplier");
+    const ingredientAmounts = document.querySelectorAll("[data-base-amount]");
+    const yieldCount = document.getElementById("yield-count");
+    const trayCount = document.getElementById("tray-count");
+
+    const formatAmount = (amount) => {
+      if (Number.isInteger(amount)) return String(amount);
+
+      const roundedAmount = Math.round(amount * 100) / 100;
+      return roundedAmount.toLocaleString("da-DK", {
+        minimumFractionDigits: roundedAmount % 1 === 0 ? 0 : 1,
+        maximumFractionDigits: 2
+      });
+    };
+
+    const updateRecipe = () => {
+      const multiplier = Math.max(0.5, Number(multiplierInput.value) || 1);
+
+      ingredientAmounts.forEach((element) => {
+        const baseAmount = Number(element.dataset.baseAmount);
+        const unit = element.dataset.unit;
+        element.textContent = `${formatAmount(baseAmount * multiplier)} ${unit}`;
+      });
+
+      yieldCount.textContent = formatAmount(25 * multiplier);
+      trayCount.textContent = formatAmount(12 * multiplier);
+      multiplierInput.value = formatAmount(multiplier).replace(",", ".");
+    };
+
+    const adjustMultiplier = (change) => {
+      const nextValue = Math.max(0.5, (Number(multiplierInput.value) || 1) + change);
+      multiplierInput.value = nextValue;
+      updateRecipe();
+    };
+
+    decreaseMultiplierButton.addEventListener("click", () => adjustMultiplier(-0.5));
+    increaseMultiplierButton.addEventListener("click", () => adjustMultiplier(0.5));
+    multiplierInput.addEventListener("input", updateRecipe);
+
+    updateRecipe();
   </script>
 </body>
 </html>
